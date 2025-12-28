@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إذاعة القرآن الكريم - د. أحمد عصمت</title>
+    <meta name="description" content="بث مباشر لإذاعة القرآن الكريم من القاهرة - تصميم د. أحمد عصمت">
+    
+    <!-- استدعاء خطوط عربية جميلة من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- استدعاء مكتبة Tailwind CSS للتصميم -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- إعدادات Tailwind المخصصة للألوان والخطوط -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'islamic-gold': '#D4AF37',
+                        'islamic-dark': '#0F1F18',
+                        'islamic-green': '#1B4D3E',
+                        'soft-cream': '#F5F5DC',
+                    },
+                    fontFamily: {
+                        'cairo': ['Cairo', 'sans-serif'],
+                        'amiri': ['Amiri', 'serif'],
+                    },
+                    animation: {
+                        'spin-slow': 'spin 12s linear infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* خلفية زخرفية إسلامية */
+        body {
+            background-color: #0F1F18;
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(27, 77, 62, 0.8) 0%, rgba(15, 31, 24, 1) 100%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4AF37' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            overflow-x: hidden;
+        }
+
+        /* تأثير الزجاج */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        /* تصميم شريط الصوت */
+        input[type=range] {
+            -webkit-appearance: none; 
+            background: transparent; 
+        }
+        
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #D4AF37;
+            cursor: pointer;
+            margin-top: -6px; 
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+        
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+        }
+
+        /* أنيميشن الموجات الصوتية */
+        .sound-wave-bar {
+            background-color: #D4AF37;
+            animation: sound 0s infinite alternate;
+        }
+        
+        @keyframes sound {
+            0% { height: 10%; opacity: 0.5; }
+            100% { height: 100%; opacity: 1; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center text-white font-cairo relative">
+
+    <!-- عنصر زخرفي علوي -->
+    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-islamic-dark via-islamic-gold to-islamic-dark opacity-80"></div>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="container px-4 py-8 max-w-lg w-full relative z-10">
+        
+        <!-- بطاقة المشغل -->
+        <div class="glass-card rounded-3xl p-8 flex flex-col items-center text-center relative overflow-hidden">
+            
+            <!-- زخرفة خلفية داخلية -->
+            <div class="absolute -top-10 -right-10 w-40 h-40 bg-islamic-gold rounded-full mix-blend-overlay filter blur-3xl opacity-20 animate-pulse-slow"></div>
+            <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-islamic-green rounded-full mix-blend-overlay filter blur-3xl opacity-30"></div>
+
+            <!-- البسملة -->
+            <div class="mb-6 opacity-90">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/27/Basmala.svg" alt="بسم الله الرحمن الرحيم" class="h-12 filter invert drop-shadow-lg mx-auto">
+            </div>
+
+            <!-- صورة / أيقونة الراديو -->
+            <div class="relative w-48 h-48 mb-6 group">
+                <!-- الدائرة الخارجية المزخرفة -->
+                <div class="absolute inset-0 border-4 border-dashed border-islamic-gold/30 rounded-full animate-spin-slow"></div>
+                <!-- الدائرة الداخلية -->
+                <div class="absolute inset-2 border-2 border-islamic-gold/50 rounded-full"></div>
+                
+                <!-- صورة المسجد أو المصحف -->
+                <div class="absolute inset-4 rounded-full overflow-hidden border-2 border-white/10 shadow-2xl bg-black/40 flex items-center justify-center">
+                   <!-- SVG لمسجد -->
+                   <svg class="w-24 h-24 text-islamic-gold animate-float" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M2 22h20"></path>
+                        <path d="M4 22V7l9-5 9 5v15"></path>
+                        <path d="M12 4v18"></path>
+                        <path d="M8 22v-3a2 2 0 1 1 4 0v3"></path>
+                   </svg>
+                </div>
+            </div>
+
+            <!-- العناوين -->
+            <h1 class="text-3xl md:text-4xl font-amiri font-bold text-islamic-gold mb-2 drop-shadow-md">
+                إذاعة القرآن الكريم
+            </h1>
+            <p class="text-gray-300 text-sm mb-1 font-light tracking-wide">بث مباشر من القاهرة</p>
+            
+            <!-- حقوق المالك (الدكتور) -->
+            <div class="mt-2 mb-8 inline-block px-4 py-1 rounded-full bg-islamic-gold/10 border border-islamic-gold/20">
+                <p class="text-xs text-islamic-gold font-semibold">
+                    فكرة وتنفيذ: <span class="text-white">د. أحمد عصمت</span>
+                </p>
+            </div>
+
+            <!-- المؤثرات البصرية للصوت (Visualizer) -->
+            <div id="visualizer" class="h-8 flex items-end justify-center gap-1 mb-8 w-full px-12 opacity-50">
+                <div class="sound-wave-bar w-1 rounded-t-full" style="animation-duration: 0.8s;"></div>
+                <div class="sound-wave-bar w-1 rounded-t-full" style="animation-duration: 0.5s;"></div>
+                <div class="sound-wave-bar w-1 rounded-t-full" style="animation-duration: 1.2s;"></div>
+                <div class="sound-wave-bar w-1 rounded-t-full" style="animation-duration: 0.9s;"></div>
+                <div class="sound-wave-bar w-1 rounded-t-full" style="animation-duration: 0.6s;"></div>
+                <div class="sound-wave-bar w-1 rounded-t-full" style="animation-duration: 1.0s;"></div>
+                <div class="sound-wave-bar w-1 rounded-t-full" style="animation-duration: 0.7s;"></div>
+            </div>
+
+            <!-- أزرار التحكم -->
+            <div class="flex items-center justify-center gap-6 w-full mb-6">
+                <!-- زر خفض الصوت -->
+                <button onclick="adjustVolume(-0.1)" class="text-gray-400 hover:text-white transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                </button>
+
+                <!-- زر التشغيل الرئيسي -->
+                <button id="playBtn" class="w-20 h-20 flex items-center justify-center bg-gradient-to-br from-islamic-gold to-yellow-600 rounded-full shadow-lg hover:scale-105 transition-transform duration-300 ring-4 ring-islamic-gold/20 group">
+                    <!-- أيقونة التشغيل -->
+                    <svg id="playIcon" class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    <!-- أيقونة الإيقاف (مخفية) -->
+                    <svg id="pauseIcon" class="w-8 h-8 text-white hidden" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                    </svg>
+                </button>
+
+                <!-- زر رفع الصوت -->
+                <button onclick="adjustVolume(0.1)" class="text-gray-400 hover:text-white transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                </button>
+            </div>
+
+            <!-- شريط الصوت -->
+            <div class="w-full max-w-xs flex items-center gap-3">
+                <span class="text-xs text-gray-400">صوت</span>
+                <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="0.8" class="w-full h-1 bg-gray-600 rounded-lg appearance-none cursor-pointer">
+                <span id="volumeValue" class="text-xs text-islamic-gold w-6">80%</span>
+            </div>
+
+            <!-- عنصر الصوت المخفي (مصدر البث المباشر) -->
+            <!-- رابط البث المباشر لإذاعة القرآن الكريم من القاهرة -->
+            <audio id="audioPlayer" preload="none">
+                <source src="https://stream.radiojar.com/8s5u5tpdtwzuv" type="audio/mpeg">
+                المتصفح الخاص بك لا يدعم تشغيل الصوت.
+            </audio>
+
+            <!-- حالة البث -->
+            <div id="statusText" class="mt-6 text-xs text-emerald-400 font-light flex items-center gap-2 opacity-0 transition-opacity">
+                <span class="w-2 h-2 bg-emerald-500 rounded-full animate-ping"></span>
+                جاري البث المباشر...
+            </div>
+
+        </div>
+
+        <!-- التذييل -->
+        <footer class="mt-12 text-center">
+            <p class="text-islamic-gold/60 text-sm font-amiri">"وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا"</p>
+            <div class="mt-4 text-xs text-gray-500 border-t border-gray-800 pt-4">
+                <p>&copy; 2024 جميع الحقوق محفوظة</p>
+                <p class="mt-1">تصميم وتطوير: <span class="text-gray-300">د. أحمد عصمت</span></p>
+            </div>
+            <a href="https://radio.garden/listen/quran-fm-98-2-idhaet-alqran-alkrym/GQxvGBNK" target="_blank" class="inline-block mt-4 text-xs text-gray-600 hover:text-islamic-gold transition">
+                المصدر الأصلي (Radio Garden)
+            </a>
+        </footer>
+
+    </main>
+
+    <!-- الجافاسكريبت للتحكم -->
+    <script>
+        const audio = document.getElementById('audioPlayer');
+        const playBtn = document.getElementById('playBtn');
+        const playIcon = document.getElementById('playIcon');
+        const pauseIcon = document.getElementById('pauseIcon');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const volumeValue = document.getElementById('volumeValue');
+        const visualizer = document.getElementById('visualizer');
+        const statusText = document.getElementById('statusText');
+        const soundBars = document.querySelectorAll('.sound-wave-bar');
+
+        let isPlaying = false;
+
+        // دالة التشغيل والإيقاف
+        playBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                audio.pause();
+                isPlaying = false;
+                playIcon.classList.remove('hidden');
+                pauseIcon.classList.add('hidden');
+                statusText.classList.remove('opacity-100');
+                statusText.classList.add('opacity-0');
+                
+                // إيقاف حركة الموجات
+                soundBars.forEach(bar => {
+                    bar.style.animationPlayState = 'paused';
+                    bar.style.height = '10%'; // رجوع للوضع الطبيعي
+                });
+
+            } else {
+                // محاولة التشغيل
+                const playPromise = audio.play();
+                
+                if (playPromise !== undefined) {
+                    playPromise.then(_ => {
+                        isPlaying = true;
+                        playIcon.classList.add('hidden');
+                        pauseIcon.classList.remove('hidden');
+                        statusText.classList.remove('opacity-0');
+                        statusText.classList.add('opacity-100');
+                        
+                        // تشغيل حركة الموجات
+                        soundBars.forEach(bar => {
+                            bar.style.animationPlayState = 'running';
+                        });
+                    })
+                    .catch(error => {
+                        console.error("Autoplay prevented or stream error:", error);
+                        alert("يرجى الضغط مرة أخرى لبدء البث");
+                    });
+                }
+            }
+        });
+
+        // التحكم في الصوت
+        volumeSlider.addEventListener('input', (e) => {
+            const value = e.target.value;
+            audio.volume = value;
+            volumeValue.textContent = Math.round(value * 100) + '%';
+        });
+
+        function adjustVolume(change) {
+            let newVal = parseFloat(audio.volume) + change;
+            if (newVal > 1) newVal = 1;
+            if (newVal < 0) newVal = 0;
+            audio.volume = newVal;
+            volumeSlider.value = newVal;
+            volumeValue.textContent = Math.round(newVal * 100) + '%';
+        }
+
+        // إيقاف الأنيميشن عند التحميل
+        document.addEventListener('DOMContentLoaded', () => {
+            soundBars.forEach(bar => {
+                bar.style.animationPlayState = 'paused';
+            });
+            // تعيين الصوت الافتراضي
+            audio.volume = 0.8;
+        });
+
+        // التعامل مع أخطاء البث
+        audio.addEventListener('error', function(e) {
+            console.log('Error loading stream', e);
+            statusText.innerHTML = '<span class="text-red-400">عذراً، البث غير متاح حالياً</span>';
+            statusText.classList.remove('opacity-0');
+        });
+
+    </script>
+</body>
+</html>
